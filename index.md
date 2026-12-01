@@ -100,6 +100,12 @@ Milestone 1 sets up the project, the landing page, and mockups of the main pages
 
 Milestone 2 connects the pages to the database: posting rides, requesting seats, search and filters, profiles, and the leaderboard, plus Playwright tests. The planned work is on the [M2 project board](https://github.com/orgs/manoa-carpool/projects/2).
 
+In M2, the Leaderboard and My Rides pages read from the database, and the Drive page's Post a Ride form writes new rides to it.
+
+### Milestone 3: Finished app
+
+Milestone 3 adds confirming rides and points, ratings and reports, schedule matching, a live map on the home page, real ride data, and feedback from UH students outside ICS 314. The work is on the [M3 project board](https://github.com/orgs/manoa-carpool/projects/3).
+
 Team presentation slides: [Manoa Carpool Team Presentation (PowerPoint)](slides/manoa-carpool-team-presentation.pptx)
 
 ## Team Contract
