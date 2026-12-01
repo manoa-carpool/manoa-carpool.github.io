@@ -1,5 +1,7 @@
 # Manoa Carpool
 
+[![ci-badge](https://github.com/manoa-carpool/manoa-carpool/workflows/ci-manoa-carpool/badge.svg)](https://github.com/manoa-carpool/manoa-carpool/actions/workflows/ci.yml)
+
 * [Overview](#overview)
 * [Deployment](#deployment)
 * [User Guide](#user-guide)
@@ -67,6 +69,24 @@ We will test Manoa Carpool with UH Manoa students and post what they tell us her
 ## Developer Guide
 
 The application code lives in [manoa-carpool/manoa-carpool](https://github.com/manoa-carpool/manoa-carpool). Install, run, and deploy instructions will be added as the app is built.
+
+### Testing
+
+The badge at the top of this page shows the latest result of the `ci-manoa-carpool` GitHub Action on `main`. It runs on every push to `main` and to `issue-*` branches, and on pull requests to `main`. Each run:
+
+1. Checks that the branch does not contain a pasted copy of the course template.
+2. Sets up a test PostgreSQL database and loads the sample data.
+3. Runs ESLint (`npm run lint`).
+4. Builds the app (`npm run build`).
+5. Runs the Playwright tests (`npm run playwright`) in Chromium, Firefox, and WebKit.
+
+The Playwright tests currently cover:
+
+* A regular user can sign in and open the Offer a Ride and Find a Ride pages.
+* An admin can open the Admin page and see the user list.
+* The Leaderboard page shows the podium, re-sorts when you pick a different stat, and highlights the signed-in user.
+
+These are page availability tests. More tests, including tests that submit each form, are still to come.
 
 ## Development History
 
