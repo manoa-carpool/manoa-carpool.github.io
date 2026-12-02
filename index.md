@@ -30,37 +30,49 @@ Every push to `main` redeploys the app automatically. To look around, sign in wi
 
 ## User Guide
 
-These screenshots show the pages we are building. Pages marked **(live)** are deployed on Vercel now; the others are mockups that will be replaced with screenshots as the pages are built.
+These screenshots were taken from the live site on December 1, 2026, while signed out. The names you see are seeded sample users, not real people. Pages that need you to sign in (Offer a Ride, My Rides, and Admin) do not have new screenshots yet.
 
-### Landing page (live)
+### Home page
 
-New visitors learn what Manoa Carpool is, see rides that are open now, and can sign up with their UH email or sign in.
+New visitors see what Manoa Carpool is, the next rides leaving soon from the database, and a map of ride activity across Oʻahu (sample activity for now). They can sign up with a UH email address or sign in.
 
-![Landing page](images/m1-landing.png)
+![Home page](images/m2-home.png)
 
-### Find a Ride (passenger page)
+### Find a Ride
 
-Riders search by destination, starting area, day, and arrival time, can limit results to same-gender drivers, and request a seat.
+Riders see open rides from the database and filter them by starting location and destination. Open a ride's details to request a seat.
 
-![Find a Ride page mockup](images/mockup-passenger.png)
+![Find a Ride page](images/m2-find-a-ride.png)
 
-### Drive (driver page, live)
+### Ride Details
 
-Drivers post a ride, accept or decline seat requests, and see their points, students driven, and miles.
+Each ride has its own page with the route map, departure time, driver, car, and open seats. Signed-in riders request a seat here; signed-out visitors are asked to sign in first.
 
-![Drive page](images/m1-drive.png)
+![Ride Details page](images/m2-ride-details.png)
+
+### Offer a Ride (sign-in required)
+
+Drivers post a ride (start, destination, time, and seats) and accept or decline seat requests. Accepting is blocked when the ride is full. No new screenshot yet; the M1 version is below.
+
+![Offer a Ride page (M1)](images/m1-drive.png)
+
+### My Rides (sign-in required)
+
+Signed-in users see their own upcoming and past rides as a driver or rider, and can cancel a pending seat request. No screenshot yet.
 
 ### Leaderboard
 
-Drivers are ranked by points. The top driver at the end of the year wins a prize.
+Drivers are ranked by points from the database. You can sort by points, miles, students driven, or rating. When you are signed in, your own row is highlighted.
 
-![Leaderboard page mockup](images/mockup-leaderboard.png)
+![Leaderboard page](images/m2-leaderboard.png)
 
-### My Rides (profile page)
+### Sign up and sign in
 
-Users see their profile, upcoming and past rides, and can rate a driver after a ride.
+Sign-up accepts only `@hawaii.edu` email addresses. Signed-in users can change their password from the account menu.
 
-![My Rides page mockup](images/mockup-profile.png)
+![Sign in page](images/m2-sign-in.png)
+
+**Not built yet:** the Profile page (the navbar link does not work yet), driver ratings, same-gender ride matching, and the Admin tools beyond the user list are planned for M3.
 
 ## Community Feedback
 
@@ -68,9 +80,73 @@ We will test Manoa Carpool with UH Manoa students and post what they tell us her
 
 ## Developer Guide
 
-The application code lives in [manoa-carpool/manoa-carpool](https://github.com/manoa-carpool/manoa-carpool). Install, run, and deploy instructions will be added as the app is built.
+The application code lives in [manoa-carpool/manoa-carpool](https://github.com/manoa-carpool/manoa-carpool). It is a Next.js app that uses React-Bootstrap, Prisma with PostgreSQL, and NextAuth.
+
+### Install
+
+1. Install [Node.js](https://nodejs.org/) (LTS) and [PostgreSQL](https://www.postgresql.org/download/).
+2. Create a local database:
+
+   ```
+   createdb manoa-carpool
+   ```
+
+3. Clone the repository and install the packages:
+
+   ```
+   git clone https://github.com/manoa-carpool/manoa-carpool.git
+   cd manoa-carpool
+   npm install
+   ```
+
+4. Copy `sample.env` to `.env` and fill in your own local values. Never commit `.env`.
+
+   ```
+   DATABASE_URL="postgresql://USER:PASSWORD@localhost:5432/manoa-carpool?schema=public"
+   AUTH_SECRET="any-long-random-string"
+   AUTH_URL="http://localhost:3000"
+   ```
+
+5. Set up the database and load the sample data:
+
+   ```
+   npx prisma migrate dev
+   npx prisma generate
+   npm run seed
+   ```
+
+### Run
+
+```
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000). The seed creates sample accounts for local development (see the app's README).
+
+### Deploy
+
+The app is deployed on Vercel. Every push to `main` redeploys it, and the Vercel build runs `prisma migrate deploy` before `next build`. The production database and secrets are set in Vercel's environment variables, never in Git.
+
+### Team workflow
+
+1. Every change starts on its own branch named after its GitHub issue: `git checkout main`, `git pull`, `git checkout -b issue-NN`.
+2. Commit small and often, then push the branch.
+3. Wait for the `ci-manoa-carpool` check on the branch to pass.
+4. Merge the latest `main` into your branch, run `npm run lint`, then merge the branch into `main` and push.
+5. Never force-push or rebase. An issue is done only when its branch is merged into `main`.
 
 ### Testing
+
+Run these from the app folder:
+
+```
+npx playwright install
+npm run lint
+npm run build
+npm run playwright
+```
+
+The tests use the Page Object Model (page objects live in `tests/pages/`).
 
 The badge at the top of this page shows the latest result of the `ci-manoa-carpool` GitHub Action on `main`. It runs on every push to `main` and to `issue-*` branches, and on pull requests to `main`. Each run:
 
@@ -82,11 +158,12 @@ The badge at the top of this page shows the latest result of the `ci-manoa-carpo
 
 The Playwright tests currently cover:
 
-* A regular user can sign in and open the Offer a Ride and Find a Ride pages.
-* An admin can open the Admin page and see the user list.
-* The Leaderboard page shows the podium, re-sorts when you pick a different stat, and highlights the signed-in user.
-
-These are page availability tests. More tests, including tests that submit each form, are still to come.
+* Every page loads for signed-out visitors, regular users, and admins, and a regular user who opens Admin sees Not Authorized.
+* A driver can post a ride and see it in their posted rides.
+* A rider can filter available rides by location.
+* A new user can sign up, change their password, and sign in with it.
+* My Rides shows only the signed-in user's rides, split into upcoming and past, and Cancel changes a pending request to Cancelled.
+* The Leaderboard shows database users ordered by points and highlights the signed-in user.
 
 ## Development History
 
