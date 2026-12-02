@@ -30,7 +30,7 @@ Every push to `main` redeploys the app automatically. To look around, sign in wi
 
 ## User Guide
 
-These screenshots were taken from the live site on December 1, 2026, while signed out. The names you see are seeded sample users, not real people. Pages that need you to sign in (Offer a Ride, My Rides, and Admin) do not have new screenshots yet.
+These screenshots were taken on December 1, 2026 (public pages from the live site; signed-in pages from the local app using seeded sample accounts). The names you see are seeded sample users, not real people.
 
 ### Home page
 
@@ -52,13 +52,15 @@ Each ride has its own page with the route map, departure time, driver, car, and 
 
 ### Offer a Ride (sign-in required)
 
-Drivers post a ride (start, destination, time, and seats) and accept or decline seat requests. Accepting is blocked when the ride is full. No new screenshot yet; the M1 version is below.
+Drivers post a ride (start, destination, time, and seats) and accept or decline seat requests. Accepting is blocked when the ride is full.
 
-![Offer a Ride page (M1)](images/m1-drive.png)
+![Offer a Ride page](images/m2-offer-a-ride.png)
 
 ### My Rides (sign-in required)
 
-Signed-in users see their own upcoming and past rides as a driver or rider, and can cancel a pending seat request. No screenshot yet.
+Signed-in users see their own upcoming and past rides as a driver or rider, and can cancel a pending seat request.
+
+![My Rides page](images/m2-my-rides.png)
 
 ### Leaderboard
 
@@ -71,6 +73,12 @@ Drivers are ranked by points from the database. You can sort by points, miles, s
 Sign-up accepts only `@hawaii.edu` email addresses. Signed-in users can change their password from the account menu.
 
 ![Sign in page](images/m2-sign-in.png)
+
+### Admin (admin sign-in required)
+
+Admins can view the list of registered users and their roles. Regular users who open `/admin` are redirected to a Not Authorized page.
+
+![Admin page](images/m2-admin.png)
 
 **Not built yet:** the Profile page (the navbar link does not work yet), driver ratings, same-gender ride matching, and the Admin tools beyond the user list are planned for M3.
 
