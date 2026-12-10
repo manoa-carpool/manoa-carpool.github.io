@@ -162,16 +162,23 @@ The badge at the top of this page shows the latest result of the `ci-manoa-carpo
 2. Sets up a test PostgreSQL database and loads the sample data.
 3. Runs ESLint (`npm run lint`).
 4. Builds the app (`npm run build`).
-5. Runs the Playwright tests (`npm run playwright`) in Chromium, Firefox, and WebKit.
+5. Runs the Playwright tests (`npm run playwright`) in desktop Chromium, Firefox, and WebKit, and on phone-sized iPhone 15 and Pixel 7 screens.
 
 The Playwright tests currently cover:
 
+**Page availability**
+
 * Every page loads for signed-out visitors, regular users, and admins, and a regular user who opens Admin sees Not Authorized.
-* A driver can post a ride and see it in their posted rides.
-* A rider can filter available rides by location.
-* A new user can sign up, change their password, and sign in with it.
-* My Rides shows only the signed-in user's rides, split into upcoming and past, and Cancel changes a pending request to Cancelled.
-* The Leaderboard shows database users ordered by points and highlights the signed-in user.
+
+**Acceptance tests (full flows)**
+
+* **Sign up:** a new user can sign up, change their password, and sign in with it. An account without a name is asked to add one, and the password changes only with the right current password.
+* **Post a ride:** a driver can post a ride (including with class-time presets) and see it in their posted rides. A driver can't post two rides within an hour of each other.
+* **Find and request a ride:** a rider can filter rides by location, or drop pickup and drop-off pins and see rides ranked by distance. A new rider can request a ride and see the driver confirm their seat.
+* **Accept and meet up:** after a request is accepted, both people get the notification bell, the pickup spot, chat, and the pickup code. The driver and rider see each other live on the ride map. The first driver to accept wins, and the rider's backup request is cancelled.
+* **Confirm, rate, and report:** both people confirm a past ride, the driver gets points, and they rate and report each other. Ratings show on Find a Ride, Ride Details, and Drive seat requests.
+* **Admin:** an admin can resolve or dismiss a report, sees ratings without the rater's name, and can simulate a completed ride.
+* **My Rides and Leaderboard:** My Rides shows only the signed-in user's rides, and Cancel changes a pending request to Cancelled. The Leaderboard ranks users and areas by points and highlights the signed-in user.
 
 ## Development History
 
