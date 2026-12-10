@@ -24,7 +24,7 @@
 
 ## Deployment
 
-Manoa Carpool is live on Vercel: **[manoa-carpool.vercel.app](https://manoa-carpool.vercel.app)**
+Manoa Carpool is live on Vercel: **[manoa-carpool-five.vercel.app](https://manoa-carpool-five.vercel.app)**
 
 Every push to `main` redeploys the app automatically. To look around, sign in with the sample account `john@foo.com` (password `changeme`). The data on the site is fake sample data for now.
 
