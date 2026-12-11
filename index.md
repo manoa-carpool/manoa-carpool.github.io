@@ -26,61 +26,97 @@
 
 Manoa Carpool is live on Vercel: **[manoacarpool.vercel.app](https://manoacarpool.vercel.app)**
 
-Every push to `main` redeploys the app automatically. To look around, sign in with the sample account `john@foo.com` (password `changeme`). The data on the site is fake sample data for now.
+Every push to `main` redeploys the app automatically. Sign up with any `@hawaii.edu` email address to try it. The site works on phones as well as laptops, and asks for location permission only during a ride.
 
 ## User Guide
 
-These screenshots were taken on December 1, 2026 (public pages from the live site; signed-in pages from the local app using seeded sample accounts). The names you see are seeded sample users, not real people.
+These screenshots were taken on December 10, 2026 from the app running locally with seeded sample accounts. The names you see are sample users, not real people.
 
 ### Home page
 
-New visitors see what Manoa Carpool is, the next rides leaving soon from the database, and a map of ride activity across Oʻahu (sample activity for now). They can sign up with a UH email address or sign in.
+New visitors see what Manoa Carpool is, the next rides leaving soon, and a live map of ride activity across Oʻahu. They can sign up with a UH email address or sign in.
 
-![Home page](images/m2-home.png)
-
-### Find a Ride
-
-Riders see open rides from the database and filter them by starting location and destination. Open a ride's details to request a seat.
-
-![Find a Ride page](images/m2-find-a-ride.png)
-
-### Ride Details
-
-Each ride has its own page with the route map, departure time, driver, car, and open seats. Signed-in riders request a seat here; signed-out visitors are asked to sign in first.
-
-![Ride Details page](images/m2-ride-details.png)
-
-### Offer a Ride (sign-in required)
-
-Drivers post a ride (start, destination, time, and seats) and accept or decline seat requests. Accepting is blocked when the ride is full.
-
-![Offer a Ride page](images/m2-offer-a-ride.png)
-
-### My Rides (sign-in required)
-
-Signed-in users see their own upcoming and past rides as a driver or rider, and can cancel a pending seat request.
-
-![My Rides page](images/m2-my-rides.png)
-
-### Leaderboard
-
-Drivers are ranked by points from the database. You can sort by points, miles, students driven, or rating. When you are signed in, your own row is highlighted.
-
-![Leaderboard page](images/m2-leaderboard.png)
+![Home page](images/m3-home.png)
 
 ### Sign up and sign in
 
-Sign-up accepts only `@hawaii.edu` email addresses. Signed-in users can change their password from the account menu.
+Sign-up accepts only `@hawaii.edu` email addresses and asks for your first and last name. Signed-in users can change their password from the account menu (the current password is required).
 
-![Sign in page](images/m2-sign-in.png)
+![Sign up page](images/m3-sign-up.png)
+
+### Find a Ride
+
+Riders see every open ride, grouped by day. They can filter by starting location, destination, date, and open seats, or tap the map to drop a pickup and drop-off pin and see the closest rides first. Hovering a ride's bubble on the map shows its details, and clicking it opens the ride. The map stays on Oʻahu.
+
+![Find a Ride page](images/m3-find-a-ride.png)
+
+### Ride Details
+
+Each ride has its own page and code (like `Ride #207`) with the route map, departure time, driver, car, and open seats. Riders request a seat here. You can't book two rides at the same time.
+
+![Ride Details page](images/m3-ride-details.png)
+
+### Offer a Ride (sign-in required)
+
+Drivers post a ride with a start, destination, time, and seats. **Leave now / In 15 min / In 30 min** buttons fill in the time. Destinations include neighborhoods and exact campus spots (Campus Center, Hamilton Library, Sinclair, Lower Campus parking, and more). Drivers accept or decline seat requests; accepting stops when the car is full.
+
+![Offer a Ride page](images/m3-offer-a-ride.png)
+
+### Trip mode: a ride from pickup to drop-off
+
+Once a seat is accepted, the driver and rider each see a **Your trip** card at the top of the ride page that walks them through the ride: **Meet up → On the way → Arrived → Done**.
+
+* **Meet up.** The rider sees the driver's name, car, and pickup spot, plus a 4-digit pickup code. The driver taps **Start trip**, which starts sharing their location and alerts the rider. The rider taps **I'm ready: share my location**. Both can chat and set an exact pickup spot.
+
+| Driver | Rider |
+|---|---|
+| ![Driver's trip card](images/m3-trip-driver.png) | ![Rider's trip card](images/m3-trip-rider.png) |
+
+* **On the way.** The driver types the rider's code to check them in. If the rider is sharing location, the two phones must be within 0.3 miles of each other, so a code sent by text from across town doesn't work. Both people see each other live on the map, with the pickup (P) and drop-off (🏁) marked. The driver can change the drop-off mid-ride, for example "can you just drop me at Puck's?", and the rider is told.
+* **Arrived.** When a phone reaches the drop-off, the app chimes and asks **Finish trip?**
+* **Done.** Finishing only works at the drop-off. One tap finishes the ride for both people when the other phone is sharing from the drop-off too. Otherwise each person taps Finish. Both get a **+points** celebration: drivers get 10 points per rider (+5 for a first ride together, up to 2 counted rides a day), and riders get 5.
+
+| Arrived | Done |
+|---|---|
+| ![Arrived pop-up](images/m3-trip-arrived.png) | ![Ride complete celebration](images/m3-trip-complete.png) |
+
+The app stores only distances for these checks, never where you were.
+
+### Notifications
+
+The bell shows seat requests, accepted and declined seats, trip started, check-in, drop-off changes, chat messages, and ride completions. New alerts pop up with a sound and a buzz while the app is open (sound can be turned off in the bell). Important ones are also emailed.
+
+![Notifications](images/m3-notifications.png)
+
+### My Rides (sign-in required)
+
+Your upcoming and past rides as a driver or rider. After a finished ride you can rate the other person (1–5 stars) or report a problem. Pending requests can be cancelled.
+
+![My Rides page](images/m3-my-rides.png)
+
+### Profile (sign-in required)
+
+Your rider pass shows your points, rating, rides given and taken, and home area. Edit your name and home area, pick an avatar, and add your car on the Driver profile tab.
+
+![Profile page](images/m3-profile.png)
+
+### Leaderboard
+
+Drivers are ranked by points, miles, students driven, or rating, for all time or this semester. The Areas tab ranks neighborhoods. Your own row is highlighted.
+
+![Leaderboard page](images/m3-leaderboard.png)
+
+### Safety and privacy
+
+Explains UH-only sign-up, pickup codes, location sharing (only during a ride, distances only), ratings, and reports.
+
+![Safety page](images/m3-safety.png)
 
 ### Admin (admin sign-in required)
 
-Admins can view the list of registered users and their roles. Regular users who open `/admin` are redirected to a Not Authorized page.
+Admins see the users, resolve or dismiss reports, simulate a completed ride for demos, and remove sample rides. Regular users who open `/admin` are sent to a Not Authorized page.
 
-![Admin page](images/m2-admin.png)
-
-**Not built yet:** the Profile page (the navbar link does not work yet), driver ratings, same-gender ride matching, and the Admin tools beyond the user list are planned for M3.
+![Admin page](images/m3-admin.png)
 
 ## Community Feedback
 
@@ -88,7 +124,7 @@ We will test Manoa Carpool with UH Manoa students and post what they tell us her
 
 ## Developer Guide
 
-The application code lives in [manoa-carpool/manoa-carpool](https://github.com/manoa-carpool/manoa-carpool). It is a Next.js app that uses React-Bootstrap, Prisma with PostgreSQL, and NextAuth.
+The application code lives in [manoa-carpool/manoa-carpool](https://github.com/manoa-carpool/manoa-carpool). It is a Next.js 16 (App Router) app that uses React-Bootstrap, Prisma 7 with PostgreSQL, NextAuth, and Leaflet with OpenStreetMap for maps.
 
 ### Install
 
@@ -115,6 +151,14 @@ The application code lives in [manoa-carpool/manoa-carpool](https://github.com/m
    AUTH_URL="http://localhost:3000"
    ```
 
+   Optional settings (the app works without them):
+
+   | Variable | What it does |
+   |---|---|
+   | `BLOB_READ_WRITE_TOKEN` | Vercel Blob storage for photo uploads |
+   | `BREVO_API_KEY`, `EMAIL_FROM`, `EMAIL_FROM_NAME` | Sends email alerts through Brevo. Without them, alerts stay in the app. |
+   | `RIDE_OVERLAP_MINUTES` | How close together one person's rides can be (default 60; production uses 0) |
+
 5. Set up the database and load the sample data:
 
    ```
@@ -129,11 +173,25 @@ The application code lives in [manoa-carpool/manoa-carpool](https://github.com/m
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). The seed creates sample accounts for local development (see the app's README).
+Open [http://localhost:3000](http://localhost:3000) and sign in with a seeded account such as `john@foo.com` or `admin@foo.com` (password `changeme`). The seed accounts are listed in `config/settings.development.json`.
+
+To try Trip mode on your own, open the same ride as the driver and as a rider in two browser windows. Then use the browser's developer tools (Sensors → Location) to move each "phone".
+
+### Modify
+
+| Where | What's there |
+|---|---|
+| `src/app/` | One folder per page (`rides`, `drive`, `my-rides`, `profile`, `leaderboard`, `safety`, `admin`, `auth`) |
+| `src/components/` | Shared UI, such as `TripCard`, `LiveRideMap`, `NotificationBell`, `RideCoordination` |
+| `src/lib/*Actions.ts` | Server actions. Each reads who you are from the session and returns `{ ok, value }` or `{ ok: false, error }` (see `actionResult.ts`), so error messages reach the user in production. |
+| `src/lib/rideCompletion.ts`, `points.ts` | Finishing rides, location checks, and points rules |
+| `src/lib/areas.ts` | Neighborhoods and campus spots, with their coordinates and drop-off radius |
+| `prisma/schema.prisma` | The data model. Change it, then run `npx prisma migrate dev --name what-changed`. |
+| `tests/` | Playwright tests and page objects (`tests/pages/`) |
 
 ### Deploy
 
-The app is deployed on Vercel. Every push to `main` redeploys it, and the Vercel build runs `prisma migrate deploy` before `next build`. The production database and secrets are set in Vercel's environment variables, never in Git.
+The app is deployed on Vercel with a Neon PostgreSQL database. Every push to `main` redeploys it. The build script (`scripts/vercel-build.mjs`) runs `prisma migrate deploy` for production builds, then `next build`. The database URL and secrets are set in Vercel's environment variables, never in Git.
 
 ### Team workflow
 
@@ -154,7 +212,7 @@ npm run build
 npm run playwright
 ```
 
-The tests use the Page Object Model (page objects live in `tests/pages/`).
+The tests use the Page Object Model (page objects live in `tests/pages/`). Tests that need location use Playwright's geolocation to move each person's "phone".
 
 The badge at the top of this page shows the latest result of the `ci-manoa-carpool` GitHub Action on `main`. It runs on every push to `main` and to `issue-*` branches, and on pull requests to `main`. Each run:
 
@@ -173,12 +231,16 @@ The Playwright tests currently cover:
 **Acceptance tests (full flows)**
 
 * **Sign up:** a new user can sign up, change their password, and sign in with it. An account without a name is asked to add one, and the password changes only with the right current password.
-* **Post a ride:** a driver can post a ride (including with class-time presets) and see it in their posted rides. A driver can't post two rides within an hour of each other.
+* **Post a ride:** a driver can post a ride (including with class-time presets) and see it in their posted rides. Ride times that overlap the same person's other rides are refused.
 * **Find and request a ride:** a rider can filter rides by location, or drop pickup and drop-off pins and see rides ranked by distance. A new rider can request a ride and see the driver confirm their seat.
 * **Accept and meet up:** after a request is accepted, both people get the notification bell, the pickup spot, chat, and the pickup code. The driver and rider see each other live on the ride map. The first driver to accept wins, and the rider's backup request is cancelled.
-* **Confirm, rate, and report:** both people confirm a past ride, the driver gets points, and they rate and report each other. Ratings show on Find a Ride, Ride Details, and Drive seat requests.
+* **A full trip:** the driver starts the trip and the rider gets an alert. Finishing before check-in is refused. The driver checks the rider in with their code and changes the drop-off mid-ride. Both get the arrival pop-up, finish at the drop-off, and see the points celebration (+15 driver, +5 rider).
+* **One-tap finish:** one tap finishes for both when the other phone is at the drop-off, but not for a rider who was checked in seconds ago.
+* **Location checks:** finishing away from the drop-off is refused, and exact campus spots use a tight radius.
+* **Rate and report:** after a finished ride, the driver and rider rate and report each other. Ratings show on Find a Ride, Ride Details, and Drive seat requests.
 * **Admin:** an admin can resolve or dismiss a report, sees ratings without the rater's name, and can simulate a completed ride.
-* **My Rides and Leaderboard:** My Rides shows only the signed-in user's rides, and Cancel changes a pending request to Cancelled. The Leaderboard ranks users and areas by points and highlights the signed-in user.
+* **My Rides, Profile, and Leaderboard:** My Rides shows only the signed-in user's rides, and Cancel changes a pending request to Cancelled. The profile card shows the right details. The Leaderboard ranks users and areas by points and highlights the signed-in user.
+* **Phones:** the live ride box shows that this phone is sending its location, and the notification list fits a phone screen.
 
 ## Development History
 
@@ -190,13 +252,11 @@ Milestone 1 sets up the project, the landing page, and mockups of the main pages
 
 ### Milestone 2: Real data
 
-Milestone 2 connects the pages to the database: posting rides, requesting seats, search and filters, profiles, and the leaderboard, plus Playwright tests. The planned work is on the [M2 project board](https://github.com/orgs/manoa-carpool/projects/2).
+Milestone 2 connects the pages to the database: posting rides, requesting seats, search and filters, profiles, and the leaderboard, plus Playwright tests. The work is on the [M2 project board](https://github.com/orgs/manoa-carpool/projects/2).
 
-In M2, the Leaderboard and My Rides pages read from the database, and the Drive page's Post a Ride form writes new rides to it.
+### Milestone 3: Real rides
 
-### Milestone 3: Finished app
-
-Milestone 3 adds confirming rides and points, ratings and reports, schedule matching, a live map on the home page, real ride data, and feedback from UH students outside ICS 314. The work is on the [M3 project board](https://github.com/orgs/manoa-carpool/projects/3).
+Milestone 3 turns the app into something you can use in a real car. It adds Trip mode with pickup codes and live location, location-checked finishing and points for drivers and riders, sound and email alerts, ride chat, ratings and reports, the Find a Ride map, profiles and avatars, the safety page, and feedback from UH students outside ICS 314. We tested it with real rides around campus and fixed what broke. The work is on the [M3 project board](https://github.com/orgs/manoa-carpool/projects/3).
 
 Team presentation slides: [Manoa Carpool Team Presentation (PowerPoint)](slides/manoa-carpool-team-presentation.pptx)
 
