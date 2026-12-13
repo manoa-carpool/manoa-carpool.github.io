@@ -120,7 +120,11 @@ Admins see the users, resolve or dismiss reports, simulate a completed ride for 
 
 ## Community Feedback
 
-More than 10 real UH students have signed up on the live site and posted or taken rides. We also tested the app in a real car around campus: one driver and two UH student riders from outside ICS 314, each on their own phone. Here is what they told us and what we changed.
+More than 10 real UH students have signed up on the live site and posted or taken rides. Five UH students from outside ICS 314 tried the app and gave us feedback: three rode with us in a real car test around campus, each on their own phone, and two more tried the app on their own.
+
+### Real car test (3 riders)
+
+Here is what the riders told us and what we changed.
 
 | What testers said | What we changed |
 |---|---|
@@ -131,6 +135,15 @@ More than 10 real UH students have signed up on the live site and posted or take
 | "No complete ride option for driver." Only the rider could finish, so nobody got points. | Added **Trip mode**: one step-by-step card with Start trip, check-in, an arrival pop-up, and Finish trip. One tap now finishes the ride for both people when both phones are at the drop-off. |
 | "Leaderboard not updated with rides." | Points arrive with a "+points" celebration as soon as a ride is finished, and riders earn points too. |
 | The notification list didn't fit on a phone. | The notification list now fits phone screens. Alerts also chime, buzz, and pop up while the app is open. |
+
+### Trying the app on their own (2 students)
+
+* **Look and feel:** "very pleasant UI and color scheme," and the phone layout is "functional and nice." The ride cards on Find a Ride felt "a bit busy."
+* **Something broken:** anyone can register with a made-up `@hawaii.edu` address. Checking that the address is real (a code sent by email) is on our [Future Work](https://github.com/orgs/manoa-carpool/projects/4) board (#133).
+* **Something cool:** "the live map was actually really cool."
+* **Would they use it?** Yes, mainly when they can't drive and don't have a friend to ask.
+
+### What we learned
 
 The biggest lesson was that students in a car don't want to read instructions. They want the app to tell them the one next thing to do, so most of our final changes made the app need fewer taps.
 
