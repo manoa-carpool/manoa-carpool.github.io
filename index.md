@@ -120,7 +120,19 @@ Admins see the users, resolve or dismiss reports, simulate a completed ride for 
 
 ## Community Feedback
 
-We will test Manoa Carpool with UH Manoa students and post what they tell us here.
+More than 10 real UH students have signed up on the live site and posted or taken rides. We also tested the app in a real car around campus: one driver and two UH student riders from outside ICS 314, each on their own phone. Here is what they told us and what we changed.
+
+| What testers said | What we changed |
+|---|---|
+| "Shows up as a posted ride, but doesn't bypass the 10 minute rule." Posting rides back to back was blocked. | Turned off the rule that blocked rides close together in time. Each ride still gets its own code, and you can't be booked on two rides at once. |
+| They couldn't change the drop-off in the middle of the ride. | The driver can change the drop-off at any time, and riders are told right away. |
+| They couldn't tell whether location sharing was working on iPhone. | Each phone shows "sent Xs ago · ±N m", and weak GPS no longer turns sharing off. |
+| The driver couldn't see where the ride ends on the live map. | The live map shows the pickup (P) and drop-off (🏁). |
+| "No complete ride option for driver." Only the rider could finish, so nobody got points. | Added **Trip mode**: one step-by-step card with Start trip, check-in, an arrival pop-up, and Finish trip. One tap now finishes the ride for both people when both phones are at the drop-off. |
+| "Leaderboard not updated with rides." | Points arrive with a "+points" celebration as soon as a ride is finished, and riders earn points too. |
+| The notification list didn't fit on a phone. | The notification list now fits phone screens. Alerts also chime, buzz, and pop up while the app is open. |
+
+The biggest lesson was that students in a car don't want to read instructions. They want the app to tell them the one next thing to do, so most of our final changes made the app need fewer taps.
 
 ## Developer Guide
 
